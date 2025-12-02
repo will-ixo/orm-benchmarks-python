@@ -1,0 +1,120 @@
+Starting PostgreSQL...
+docker compose up -d
+ Container orm_benchmark_postgres  Running
+Waiting for PostgreSQL to be ready...
+PostgreSQL is ready!
+Running ORM benchmarks...
+uv run python main.py
+
+═══════════════════════════════════════════════════════════════
+     ORM Benchmark: TortoiseORM vs SQLAlchemy (asyncpg)         
+═══════════════════════════════════════════════════════════════
+
+⠙ Setup complete!
+
+Setting up test data...
+Test data created successfully!
+
+Running benchmarks (100 iterations each, 10 warmup)...
+
+1. Single Insert
+2. Bulk Insert (100 records)
+3. Select by ID
+4. Select with Filter
+5. Select All (Limit 100)
+6. Select with JOIN (Eager Loading)
+7. Update Single Record
+8. Update Bulk
+9. Aggregate Count
+10. Aggregate with GROUP BY
+
+
+═══════════════════════════════════════════════════════════════
+                      BENCHMARK RESULTS                         
+═══════════════════════════════════════════════════════════════
+
+                 Performance Comparison (times in milliseconds)                 
+┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃                    ┃   SQLAlchemy ┃  TortoiseORM ┃             ┃             ┃
+┃ Benchmark          ┃         Mean ┃         Mean ┃   Winner    ┃  Difference ┃
+┡━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│ Single Insert      │        0.676 │        0.417 │ TortoiseORM │       38.2% │
+│                    │              │              │             │      faster │
+│ Bulk Insert (100)  │        2.796 │        2.163 │ TortoiseORM │       22.7% │
+│                    │              │              │             │      faster │
+│ Select by ID       │        0.708 │        0.427 │ TortoiseORM │       39.6% │
+│                    │              │              │             │      faster │
+│ Select with Filter │        0.798 │        0.635 │ TortoiseORM │       20.5% │
+│                    │              │              │             │      faster │
+│ Select All (100)   │        0.988 │        0.767 │ TortoiseORM │       22.4% │
+│                    │              │              │             │      faster │
+│ Select with JOIN   │        1.861 │        1.612 │ TortoiseORM │       13.4% │
+│                    │              │              │             │      faster │
+│ Update Single      │        0.674 │        0.425 │ TortoiseORM │       36.9% │
+│                    │              │              │             │      faster │
+│ Update Bulk        │        9.974 │        6.877 │ TortoiseORM │       31.1% │
+│                    │              │              │             │      faster │
+│ Aggregate Count    │        0.961 │        0.698 │ TortoiseORM │       27.4% │
+│                    │              │              │             │      faster │
+│ Aggregate GROUP BY │        0.769 │        0.496 │ TortoiseORM │       35.5% │
+│                    │              │              │             │      faster │
+└────────────────────┴──────────────┴──────────────┴─────────────┴─────────────┘
+
+Detailed Results:
+
+                              Detailed Statistics                               
+┏━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┓
+┃ Benchmark ┃ ORM       ┃ Mean (ms) ┃ Std Dev ┃ Min (ms) ┃ Max (ms) ┃ Iterati… ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━┩
+│ Single    │ SQLAlche… │     0.676 │   0.043 │    0.610 │    0.889 │      100 │
+│ Insert    │           │           │         │          │          │          │
+│ Single    │ Tortoise… │     0.417 │   0.046 │    0.372 │    0.639 │      100 │
+│ Insert    │           │           │         │          │          │          │
+│ Bulk      │ SQLAlche… │     2.796 │   0.202 │    2.561 │    3.310 │       20 │
+│ Insert    │           │           │         │          │          │          │
+│ (100)     │           │           │         │          │          │          │
+│ Bulk      │ Tortoise… │     2.163 │   0.055 │    2.069 │    2.280 │       20 │
+│ Insert    │           │           │         │          │          │          │
+│ (100)     │           │           │         │          │          │          │
+│ Select by │ SQLAlche… │     0.708 │   0.071 │    0.616 │    0.942 │      100 │
+│ ID        │           │           │         │          │          │          │
+│ Select by │ Tortoise… │     0.427 │   0.030 │    0.395 │    0.576 │      100 │
+│ ID        │           │           │         │          │          │          │
+│ Select    │ SQLAlche… │     0.798 │   0.057 │    0.731 │    0.956 │      100 │
+│ with      │           │           │         │          │          │          │
+│ Filter    │           │           │         │          │          │          │
+│ Select    │ Tortoise… │     0.635 │   0.036 │    0.586 │    0.756 │      100 │
+│ with      │           │           │         │          │          │          │
+│ Filter    │           │           │         │          │          │          │
+│ Select    │ SQLAlche… │     0.988 │   0.751 │    0.830 │    8.383 │      100 │
+│ All (100) │           │           │         │          │          │          │
+│ Select    │ Tortoise… │     0.767 │   0.034 │    0.718 │    0.877 │      100 │
+│ All (100) │           │           │         │          │          │          │
+│ Select    │ SQLAlche… │     1.861 │   0.091 │    1.724 │    2.236 │      100 │
+│ with JOIN │           │           │         │          │          │          │
+│ Select    │ Tortoise… │     1.612 │   0.114 │    1.431 │    1.930 │      100 │
+│ with JOIN │           │           │         │          │          │          │
+│ Update    │ SQLAlche… │     0.674 │   0.058 │    0.599 │    0.923 │      100 │
+│ Single    │           │           │         │          │          │          │
+│ Update    │ Tortoise… │     0.425 │   0.041 │    0.377 │    0.600 │      100 │
+│ Single    │           │           │         │          │          │          │
+│ Update    │ SQLAlche… │     9.974 │   3.089 │    7.949 │   18.712 │       50 │
+│ Bulk      │           │           │         │          │          │          │
+│ Update    │ Tortoise… │     6.877 │   0.566 │    6.151 │    9.184 │       50 │
+│ Bulk      │           │           │         │          │          │          │
+│ Aggregate │ SQLAlche… │     0.961 │   0.084 │    0.874 │    1.400 │      100 │
+│ Count     │           │           │         │          │          │          │
+│ Aggregate │ Tortoise… │     0.698 │   0.062 │    0.626 │    0.961 │      100 │
+│ Count     │           │           │         │          │          │          │
+│ Aggregate │ SQLAlche… │     0.769 │   0.069 │    0.647 │    0.960 │      100 │
+│ GROUP BY  │           │           │         │          │          │          │
+│ Aggregate │ Tortoise… │     0.496 │   0.038 │    0.452 │    0.645 │      100 │
+│ GROUP BY  │           │           │         │          │          │          │
+└───────────┴───────────┴───────────┴─────────┴──────────┴──────────┴──────────┘
+
+Summary:
+  SQLAlchemy wins: 0 benchmarks
+  TortoiseORM wins: 10 benchmarks
+
+Cleaning up...
+Cleanup complete!
